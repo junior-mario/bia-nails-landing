@@ -241,6 +241,16 @@
         border-top: 1px solid var(--line-strong);
         font-weight: 600;
       }
+      .calc-intro em { font-family: var(--serif); font-style: italic; font-size: 1.12em; color: var(--accent); }
+      .calc-intro mark { color: var(--ink); background: linear-gradient(transparent 62%, rgba(190, 24, 93, 0.18) 62%); padding: 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .calc-control + .calc-control { margin-top: 22px; }
+      .calc-result-label { font-size: 15px; color: var(--muted); margin: 0 0 2px !important; }
+      .calc-result-value.money { color: var(--accent); }
+      .calc-stats { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 0; }
+      .calc-stats li { padding: 12px 0; border-top: 1px solid var(--line); color: var(--ink-soft); }
+      .calc-stats li strong { color: var(--ink); font-weight: 600; }
+      .calc-details { margin-top: 22px; }
+      .calc-details summary { cursor: pointer; font-weight: 600; color: var(--ink-soft); margin-bottom: 10px; }
       .calc-note { font-size: 14.5px; color: var(--muted); margin: 0; max-width: 40em; }
 
       /* ---------- Price ---------- */
@@ -456,8 +466,8 @@
       <!-- Quanto tempo você economiza -->
       <section id="tempo-economizado">
         <div class="wrap">
-          <h2>Quanto tempo você economiza?</h2>
-          <p class="section-intro">Confirmar horário no WhatsApp um a um, procurar o histórico da cliente, lembrar da manutenção, montar orçamento e fechar o caixa conferindo pagamentos: hoje cada cliente gera um tanto de tarefa manual por semana. Arraste o controle para o seu número de clientes e veja a estimativa de tempo que o app devolve para você.</p>
+          <h2>Quanto o caderno está te custando?</h2>
+          <p class="section-intro calc-intro">Confirmar horário no WhatsApp um a um, procurar o histórico da cliente, lembrar da manutenção, montar orçamento e conferir pagamentos: são uns <em>12 minutos por cliente, toda semana</em>. Parece pouco, mas somado vira <mark>horas que poderiam ser atendimento pago</mark>. Coloque os seus números:</p>
 
           <div class="calc-box">
             <div>
@@ -466,24 +476,37 @@
                 <input type="range" id="calc-clientes" min="5" max="40" step="1" value="20" aria-describedby="calc-resultado-texto" />
                 <div class="calc-scale"><span>5</span><span>40</span></div>
               </div>
+              <div class="calc-control">
+                <label for="calc-valor">Valor médio do atendimento <output id="calc-valor-valor" for="calc-valor">R$ 80</output></label>
+                <input type="range" id="calc-valor" min="40" max="200" step="5" value="80" aria-describedby="calc-resultado-texto" />
+                <div class="calc-scale"><span>R$ 40</span><span>R$ 200</span></div>
+              </div>
 
-              <ul class="calc-premise" aria-label="De onde vem a estimativa">
-                <li><span>Confirmar horários e organizar a agenda pelo WhatsApp</span><strong>~4 min</strong></li>
-                <li><span>Procurar o histórico da cliente</span><strong>~2 min</strong></li>
-                <li><span>Lembrar da manutenção e fazer follow-up</span><strong>~2 min</strong></li>
-                <li><span>Montar o orçamento da foto</span><strong>~2 min</strong></li>
-                <li><span>Anotar, fechar o caixa e conferir pagamentos</span><strong>~2 min</strong></li>
-              </ul>
-              <p class="calc-premise-total"><span>Por cliente, por semana</span><span>≈ 12 min</span></p>
+              <details class="calc-details">
+                <summary>De onde vêm os 12 minutos por cliente</summary>
+                <ul class="calc-premise" aria-label="De onde vem a estimativa">
+                  <li><span>Confirmar horários e organizar a agenda pelo WhatsApp</span><strong>~4 min</strong></li>
+                  <li><span>Procurar o histórico da cliente</span><strong>~2 min</strong></li>
+                  <li><span>Lembrar da manutenção e fazer follow-up</span><strong>~2 min</strong></li>
+                  <li><span>Montar o orçamento da foto</span><strong>~2 min</strong></li>
+                  <li><span>Anotar, fechar o caixa e conferir pagamentos</span><strong>~2 min</strong></li>
+                </ul>
+                <p class="calc-premise-total"><span>Por cliente, por semana</span><span>≈ 12 min</span></p>
+              </details>
             </div>
 
             <div class="calc-result">
-              <p class="calc-result-value"><span id="calc-horas">17,3</span> <small>horas por mês</small></p>
-              <p id="calc-resultado-texto">Com 20 clientes por semana, são cerca de <strong id="calc-min-semana">240 minutos por semana</strong> a menos de tarefa manual — tempo que volta para atender, descansar ou encaixar mais uma cliente.</p>
+              <p class="calc-result-label">Tempo que dá para virar atendimento</p>
+              <p class="calc-result-value money"><span id="calc-dinheiro">R$ 880</span> <small>por mês</small></p>
+              <p id="calc-resultado-texto">Com <strong id="calc-clientes-texto">20 clientes</strong> por semana, são <strong id="calc-horas">17,3 horas por mês</strong> de tarefa manual. Daria para encaixar <strong id="calc-atend">11 atendimentos</strong> a mais.</p>
+              <ul class="calc-stats">
+                <li>Em um ano: <strong id="calc-ano">208 horas</strong>, o mesmo que <strong id="calc-dias">26 dias inteiros de trabalho</strong>.</li>
+                <li>O app custa <strong>R$ 29,90 por mês</strong>: menos que <strong>um</strong> atendimento.</li>
+              </ul>
             </div>
           </div>
 
-          <p class="calc-note" style="margin-top: 18px;">É uma estimativa, não uma promessa: a conta usa ≈ 12 minutos economizados por cliente por semana (as cinco tarefas acima) e um mês médio de 4,33 semanas. O tempo real varia com a sua rotina — quem confirma cada horário pelo WhatsApp um a um, procura histórico na conversa e confere pagamento por pagamento tende a economizar mais; quem já é bem organizada, menos.</p>
+          <p class="calc-note" style="margin-top: 18px;">É uma estimativa, não uma promessa: a conta usa ≈ 12 minutos por cliente por semana, um mês médio de 4,33 semanas, atendimentos de 1h30 e dias de 8 horas. O resultado real varia com a sua rotina e com a procura: quem confirma cada horário pelo WhatsApp um a um tende a economizar mais; quem já é bem organizada, menos.</p>
 
           <div class="section-cta">
             <a class="btn btn-accent" href="#interesse" data-cta="cadastro">Quero ser avisada quando o acesso abrir</a>
@@ -586,28 +609,35 @@
     <script>
       (function () {
         var slider = document.getElementById("calc-clientes");
-        var valor = document.getElementById("calc-clientes-valor");
-        var horas = document.getElementById("calc-horas");
-        var minSemana = document.getElementById("calc-min-semana");
-        if (!slider || !valor || !horas || !minSemana) return;
+        var sliderValor = document.getElementById("calc-valor");
+        var $ = function (id) { return document.getElementById(id); };
+        if (!slider || !sliderValor) return;
 
-        var MIN_POR_CLIENTE = 12;     // minutos economizados por cliente/semana
+        var MIN_POR_CLIENTE = 12;     // minutos de tarefa manual por cliente/semana
         var SEMANAS_POR_MES = 4.33;   // mês médio
+        var HORAS_POR_ATEND = 1.5;    // duração média de um atendimento
+        var HORAS_POR_DIA = 8;
 
-        function formatarHoras(n) {
-          return n.toFixed(1).replace(".", ",");
-        }
+        function br(n) { return n.toLocaleString("pt-BR"); }
 
         function atualizar() {
           var clientes = parseInt(slider.value, 10);
-          var minutosSemana = clientes * MIN_POR_CLIENTE;
-          var horasMes = (minutosSemana * SEMANAS_POR_MES) / 60;
-          valor.textContent = clientes;
-          horas.textContent = formatarHoras(horasMes);
-          minSemana.textContent = minutosSemana + " minutos por semana";
+          var valor = parseInt(sliderValor.value, 10);
+          var horasMes = (clientes * MIN_POR_CLIENTE * SEMANAS_POR_MES) / 60;
+          var atend = Math.floor(horasMes / HORAS_POR_ATEND);
+          var horasAno = Math.round(horasMes * 12);
+          $("calc-clientes-valor").textContent = clientes;
+          $("calc-valor-valor").textContent = "R$ " + valor;
+          $("calc-clientes-texto").textContent = clientes + " clientes";
+          $("calc-horas").textContent = horasMes.toFixed(1).replace(".", ",") + " horas por mês";
+          $("calc-atend").textContent = atend + (atend === 1 ? " atendimento" : " atendimentos");
+          $("calc-dinheiro").textContent = "R$ " + br(atend * valor);
+          $("calc-ano").textContent = br(horasAno) + " horas";
+          $("calc-dias").textContent = Math.round(horasAno / HORAS_POR_DIA) + " dias inteiros de trabalho";
         }
 
         slider.addEventListener("input", atualizar);
+        sliderValor.addEventListener("input", atualizar);
         atualizar();
       })();
 
