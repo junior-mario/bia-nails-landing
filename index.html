@@ -171,6 +171,16 @@
         line-height: 1.2;
         margin: 0 0 8px;
       }
+      #como-funciona { counter-reset: feat; }
+      .feature { counter-increment: feat; }
+      .feature h3 { font-size: 32px; }
+      .feature h3::before {
+        content: counter(feat, decimal-leading-zero);
+        display: flex; align-items: center; gap: 10px;
+        font-family: var(--serif); font-style: italic; font-size: 21px; color: var(--accent);
+        margin-bottom: 6px;
+      }
+      .feature h3::before { padding-bottom: 6px; border-bottom: 1px solid rgba(190, 24, 93, 0.35); width: 28px; }
       .feature p { margin: 0; color: var(--ink-soft); max-width: 32em; }
       .feature .phone { max-width: 218px; border-radius: 24px; padding: 5px; }
       .feature .phone img { border-radius: 19px; }
@@ -288,6 +298,16 @@
       .invite-right { padding: 14px 20px; }
       .invite-right span { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
       .invite-right em { font-family: var(--serif); font-size: 20px; line-height: 1.25; color: var(--ink); }
+
+      .signup-grid { display: grid; gap: 8px; }
+      .signup-text .invite { margin-bottom: 22px; }
+      @media (min-width: 900px) {
+        .signup-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-areas: "text form" "priv form"; grid-template-rows: auto 1fr; column-gap: 48px; row-gap: 0; align-items: start; }
+        .signup-text { grid-area: text; } .signup-form { grid-area: form; } .signup-grid > .privacy { grid-area: priv; }
+        .signup-text .section-intro { margin-top: 0; }
+        .signup-grid .lead-form { max-width: none; margin: 0; }
+      }
+      .signup-grid > .privacy { margin-top: 18px; }
 
       /* ---------- Form CTA ---------- */
       .form-cta {
@@ -426,7 +446,7 @@
             <p class="lede">O Bia Nails é um app feito para <strong>nail designers que trabalham sozinhas</strong>: ele lembra você da manutenção de cada cliente, guarda a foto de referência que ela mandou e monta o orçamento a partir da sua tabela de serviços, e mostra quanto entrou no caixa — tudo no celular.</p>
             <p class="hero-note"><strong>O app ainda não foi lançado.</strong> Esta página é o cadastro de acesso antecipado ao lançamento: você deixa seu contato agora e <strong>será avisada quando o acesso abrir</strong>. O cadastro não é uma compra nem uma assinatura e não gera nenhuma cobrança — leva menos de um minuto.</p>
             <div class="cta-row">
-              <a class="btn" href="#interesse" data-cta="cadastro">Fazer meu cadastro antecipado</a>
+              <a class="btn btn-accent" href="#interesse" data-cta="cadastro">Fazer meu cadastro antecipado</a>
               <a class="btn btn-ghost" href="#como-funciona">Ver como funciona</a>
             </div>
           </div>
@@ -440,7 +460,7 @@
       <!-- Funcionalidades -->
       <section id="como-funciona">
         <div class="wrap">
-          <h2>Cinco funções, e o caderno aposenta</h2>
+          <h2>Cinco funções, e o caderno <span class="hand">aposenta<svg viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 40 3, 80 10, 118 6 S 195 4, 217 7" /></svg></span></h2>
           <p class="section-intro">A captura no topo desta página é real: é a tela Agenda do app no tema claro, com o dia cheio. As funções abaixo são as partes do app — cada uma resolve um pedaço do dia a dia que hoje fica espalhado entre caderno, WhatsApp e memória.</p>
 
           <article class="feature">
@@ -558,13 +578,16 @@
       <section id="interesse">
         <div class="wrap">
           <h2>Cadastro de acesso antecipado ao lançamento</h2>
-          <p class="section-intro">O Bia Nails ainda não foi lançado. Ao se cadastrar aqui, você garante ser avisada quando o acesso abrir — o cadastro <strong>não é uma compra nem uma assinatura</strong> e <strong>não há nenhuma cobrança agora</strong>. Preencha o formulário abaixo: nome, WhatsApp, sua cidade e algumas perguntas rápidas sobre a sua rotina — quantas clientes você atende por semana e qual é a sua maior dificuldade hoje. As respostas vão para uma lista privada do Bia Nails — só o Mario, responsável pelo app, tem acesso a ela, e é por ela que ele vai avisar quando o acesso abrir.</p>
+          <div class="signup-grid">
+            <div class="signup-text">
+          <p class="section-intro">O Bia Nails ainda não foi lançado. Ao se cadastrar aqui, você garante ser avisada quando o acesso abrir — o cadastro <strong>não é uma compra nem uma assinatura</strong> e <strong>não há nenhuma cobrança agora</strong>. Preencha o formulário: nome, WhatsApp, sua cidade e algumas perguntas rápidas sobre a sua rotina — quantas clientes você atende por semana e qual é a sua maior dificuldade hoje. As respostas vão para uma lista privada do Bia Nails — só o Mario, responsável pelo app, tem acesso a ela, e é por ela que ele vai avisar quando o acesso abrir.</p>
 
           <div class="invite" role="note">
             <div class="invite-left"><b>1º</b><span>mês grátis</span></div>
             <div class="invite-right"><span>Convite</span><em>Quem entra nesta lista começa com o primeiro mês por nossa conta.</em></div>
           </div>
-
+            </div>
+            <div class="signup-form">
           <form class="lead-form" id="lead-form" novalidate hidden>
             <div>
               <label for="f-nome">Seu nome</label>
@@ -611,9 +634,10 @@
             <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdx8QFeK5XSADYE-iuXCOFk7hT4c8nfr4Gf7ujnGqTk56o28A/viewform?embedded=true" title="Cadastro de acesso antecipado Bia Nails" loading="lazy">Carregando formulário…</iframe>
             <p>Leva menos de um minuto. Sem compra, sem assinatura e sem cobrança.</p>
           </div>
-
+            </div>
           <div class="privacy">
             <strong>Sobre os seus dados:</strong> as informações que você enviar são usadas apenas para contato sobre o Bia Nails — avisar quando o acesso ao lançamento abrir e entender o interesse pelo app. Elas ficam numa lista privada, acessada somente pelo Mario, responsável pelo app, não são compartilhadas com terceiros e não geram nenhum compromisso ou cobrança. Esta página usa o Pixel da Meta para medir visitas e cadastros vindos de anúncios; ele não envia seu nome nem seu WhatsApp para a Meta.
+          </div>
           </div>
         </div>
       </section>
