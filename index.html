@@ -272,6 +272,23 @@
       .price-box p { margin: 0; color: var(--ink-soft); max-width: 36em; }
       .price-plan { font-weight: 600; color: var(--accent); font-size: 15px; margin: 0; }
 
+      .price-value .price-zero { color: var(--accent); }
+      .price-value .price-zero-label { font-family: var(--serif); font-style: italic; font-size: 24px; color: var(--accent); }
+      .price-after { margin: 8px 0 0 !important; font-size: 16px; color: var(--ink-soft); }
+      .price-after strong { color: var(--ink); font-weight: 600; }
+      .price-cond { margin: 4px 0 0 !important; font-size: 13.5px; color: var(--muted) !important; }
+      .invite {
+        display: grid; grid-template-columns: auto 1fr; align-items: center;
+        border: 1px solid rgba(190, 24, 93, 0.35); border-radius: 14px;
+        margin: 0 0 26px; max-width: 34em; background: #fff;
+      }
+      .invite-left { padding: 16px 20px; border-right: 1px dashed rgba(190, 24, 93, 0.35); text-align: center; }
+      .invite-left b { display: block; font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1; color: var(--accent); }
+      .invite-left span { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+      .invite-right { padding: 14px 20px; }
+      .invite-right span { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+      .invite-right em { font-family: var(--serif); font-size: 20px; line-height: 1.25; color: var(--ink); }
+
       /* ---------- Form CTA ---------- */
       .form-cta {
         background: var(--paper-card);
@@ -522,7 +539,9 @@
           <div class="price-box">
             <div>
               <p class="price-plan">Plano previsto · Solo</p>
-              <p class="price-value">R$ 29,90 <small>/mês</small></p>
+              <p class="price-value"><span class="price-zero">R$ 0</span> <span class="price-zero-label">no 1º mês</span></p>
+              <p class="price-after">Depois, <strong>R$ 29,90/mês</strong>.</p>
+              <p class="price-cond">Condição de pré-lançamento para quem se cadastra agora.</p>
             </div>
             <p>Para uma profissional, com agenda, clientes, orçamento pela foto e caixa incluídos. O cadastro de acesso antecipado <strong>não é uma compra, não é assinatura e não gera nenhuma cobrança agora</strong> — ele serve para avisarmos você quando o acesso ao lançamento abrir.</p>
           </div>
@@ -540,6 +559,11 @@
         <div class="wrap">
           <h2>Cadastro de acesso antecipado ao lançamento</h2>
           <p class="section-intro">O Bia Nails ainda não foi lançado. Ao se cadastrar aqui, você garante ser avisada quando o acesso abrir — o cadastro <strong>não é uma compra nem uma assinatura</strong> e <strong>não há nenhuma cobrança agora</strong>. Preencha o formulário abaixo: nome, WhatsApp, sua cidade e algumas perguntas rápidas sobre a sua rotina — quantas clientes você atende por semana e qual é a sua maior dificuldade hoje. As respostas vão para uma lista privada do Bia Nails — só o Mario, responsável pelo app, tem acesso a ela, e é por ela que ele vai avisar quando o acesso abrir.</p>
+
+          <div class="invite" role="note">
+            <div class="invite-left"><b>1º</b><span>mês grátis</span></div>
+            <div class="invite-right"><span>Convite</span><em>Quem entra nesta lista começa com o primeiro mês por nossa conta.</em></div>
+          </div>
 
           <form class="lead-form" id="lead-form" novalidate hidden>
             <div>
