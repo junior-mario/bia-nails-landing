@@ -302,12 +302,11 @@
       .signup-grid { display: grid; gap: 8px; }
       .signup-text .invite { margin-bottom: 22px; }
       @media (min-width: 900px) {
-        .signup-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-areas: "text form" "priv form"; grid-template-rows: auto 1fr; column-gap: 48px; row-gap: 0; align-items: start; }
-        .signup-text { grid-area: text; } .signup-form { grid-area: form; } .signup-grid > .privacy { grid-area: priv; }
+        .signup-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-areas: "text form"; column-gap: 48px; row-gap: 0; align-items: start; }
+        .signup-text { grid-area: text; } .signup-form { grid-area: form; }
         .signup-text .section-intro { margin-top: 0; }
         .signup-grid .lead-form { max-width: none; margin: 0; }
       }
-      .signup-grid > .privacy { margin-top: 18px; }
 
       /* ---------- Form CTA ---------- */
       .form-cta {
@@ -622,7 +621,7 @@
             </fieldset>
             <p class="form-error" id="form-error" role="alert" hidden></p>
             <button class="btn btn-accent" type="submit" id="form-submit">Fazer meu cadastro antecipado</button>
-            <p class="form-note">Leva menos de um minuto. Sem compra, sem assinatura e sem cobrança.</p>
+            <p class="form-note">Leva menos de um minuto. Usamos seus dados só para avisar sobre o lançamento. Não compartilhamos com ninguém e não há cobrança. Esta página usa o Pixel da Meta para medir visitas.</p>
           </form>
 
           <div class="lead-thanks" id="lead-thanks" hidden>
@@ -635,9 +634,6 @@
             <p>Leva menos de um minuto. Sem compra, sem assinatura e sem cobrança.</p>
           </div>
             </div>
-          <div class="privacy">
-            <strong>Sobre os seus dados:</strong> as informações que você enviar são usadas apenas para contato sobre o Bia Nails — avisar quando o acesso ao lançamento abrir e entender o interesse pelo app. Elas ficam numa lista privada, acessada somente pelo Mario, responsável pelo app, não são compartilhadas com terceiros e não geram nenhum compromisso ou cobrança. Esta página usa o Pixel da Meta para medir visitas e cadastros vindos de anúncios; ele não envia seu nome nem seu WhatsApp para a Meta.
-          </div>
           </div>
         </div>
       </section>
